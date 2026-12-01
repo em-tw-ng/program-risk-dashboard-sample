@@ -1,0 +1,48 @@
+<div class='pr-wrap'>
+<p class='pr-banner'><b>Illustrative sample.</b> Every figure here is synthetic data generated for demonstration, as of 30 Nov 2026. None of it is real program data.</p>
+<h1 id='title'>Program risk, cost and schedule: portfolio view</h1>
+<p class='pr-take' id='takeaway'><b data-draw='kpi' data-field='scope'>&mdash;</b>: <b data-draw='kpi' data-field='flagged'>&mdash;</b> of <b data-draw='kpi' data-field='total'>&mdash;</b> milestones are at risk or late, <b data-draw='kpi' data-field='highRisks'>&mdash;</b> high-severity risks are open, and the schedule and cost indexes stand at <b data-draw='kpi' data-field='spi' data-format='fixed2'>&mdash;</b> and <b data-draw='kpi' data-field='cpi' data-format='fixed2'>&mdash;</b> (1.00 is on plan).</p>
+<div class='pr-controls' id='controls'>
+<label class='pr-label' for='sel-program'>Program</label>
+<select class='dash-select' id='sel-program' aria-label='Program' data-draw='programSelect'></select>
+<button type='button' class='pr-chip' id='clear-filter'>Show all programs<span data-draw='clearFilter'></span></button>
+<span class='pr-hint'>Click a bar, dot, timeline row or risk to filter every chart.</span>
+</div>
+<div class='pr-kpis' id='kpis'>
+<div class='pr-card' id='kpi-ontrack'><div class='pr-label'>Milestones on track</div><div class='pr-val'><b data-draw='kpi' data-field='onTrackPct'>&mdash;</b><span class='pr-unit'>%</span></div><div class='pr-sub'>of <span data-draw='kpi' data-field='total'>&mdash;</span> milestones</div></div>
+<div class='pr-card' id='kpi-flagged'><div class='pr-label'>Flagged milestones</div><div class='pr-val'><b data-draw='kpi' data-field='flagged'>&mdash;</b></div><div class='pr-sub'><span data-draw='kpi' data-signed='1' data-field='flaggedChange'>&mdash;</span> vs last month</div></div>
+<div class='pr-card' id='kpi-slip'><div class='pr-label'>Average slip, flagged</div><div class='pr-val'><b data-draw='kpi' data-field='avgSlip'>&mdash;</b><span class='pr-unit'>days</span></div><div class='pr-sub'>At risk or late</div></div>
+<div class='pr-card' id='kpi-high'><div class='pr-label'>High-severity risks</div><div class='pr-val'><b data-draw='kpi' data-field='highRisks'>&mdash;</b></div><div class='pr-sub'><span data-draw='kpi' data-signed='1' data-field='highRisksChange'>&mdash;</span> vs last month</div></div>
+<div class='pr-card' id='kpi-spi'><div class='pr-label'>Schedule index</div><div class='pr-val'><b data-draw='kpi' data-field='spi' data-format='fixed2' data-index='1'>&mdash;</b></div><div class='pr-sub' data-draw='indexnote' data-which='spi'>&mdash;</div></div>
+<div class='pr-card' id='kpi-cpi'><div class='pr-label'>Cost index</div><div class='pr-val'><b data-draw='kpi' data-field='cpi' data-format='fixed2' data-index='1'>&mdash;</b></div><div class='pr-sub' data-draw='indexnote' data-which='cpi'>&mdash;</div></div>
+</div>
+<div class='pr-tabs' role='tablist' id='tabs' aria-label='Dashboard sections'>
+<button type='button' role='tab' class='pr-tab-btn' id='tab-overview' data-tab='overview' aria-controls='overview' aria-selected='true'>Overview</button>
+<button type='button' role='tab' class='pr-tab-btn' id='tab-risks' data-tab='risks' aria-controls='risks' aria-selected='false'>Risks and requirements</button>
+<button type='button' role='tab' class='pr-tab-btn' id='tab-schedule' data-tab='schedule' aria-controls='schedule' aria-selected='false'>Schedule</button>
+</div>
+<div id='overview' role='tabpanel' data-panel='overview' aria-labelledby='tab-overview'>
+<div class='pr-grid'>
+<section class='pr-card' id='sec-slip'><h2>Worst milestone slip by program</h2><p class='pr-note'>Days the forecast date trails the baseline.<span class='pr-key'><i></i>past the late threshold</span></p><div class='pr-chart' id='chart-slip' data-draw='slip'></div></section>
+<section class='pr-card' id='sec-perf'><h2>Cost and schedule performance</h2><p class='pr-note'>One dot per program. Right of 1.00 is ahead of schedule; above 1.00 is under budget.</p><div class='pr-chart pr-chart-tall' id='chart-perf' data-draw='perf'></div></section>
+</div>
+<section class='pr-card pr-sec' id='sec-evm'><h2>Planned value, earned value and actual cost</h2><p class='pr-note'>Cumulative, in $ millions. Showing <b data-draw='kpi' data-field='scope'>&mdash;</b>. Earned value below planned value means behind schedule; actual cost above earned value means over budget.</p><div class='pr-chart pr-chart-tall' id='chart-evm' data-draw='evm'></div></section>
+</div>
+<div id='risks' role='tabpanel' data-panel='risks' aria-labelledby='tab-risks' hidden>
+<div class='pr-grid'>
+<section class='pr-card' id='sec-reqs'><h2>Requirements coverage</h2><p class='pr-note'>Share of each program's requirements by verification stage, most verified first.</p><div class='pr-chart' id='chart-reqs' data-draw='reqs'></div></section>
+<section class='pr-card' id='sec-heat'><h2>Where the open risks sit</h2><p class='pr-note'>Open risks by likelihood (rows) and impact (columns). Click a cell to see its risks below.</p><div class='pr-chart' id='chart-heat' data-draw='heat'></div></section>
+</div>
+<section class='pr-card pr-sec' id='sec-cell'><h2>Risk details</h2><p class='pr-note'><b data-draw='cellTitle'>&mdash;</b> <button type='button' class='pr-chip' id='clear-cell'>Clear selection<span data-draw='clearCell'></span></button></p><div class='pr-scroll' id='cell-wrap' hidden><table class='pr-table' id='table-cell'><thead><tr><th data-field='risk_id'>ID</th><th data-field='program'>Program</th><th data-field='title'>Risk</th><th data-field='score'>Score</th><th data-field='severity'>Severity</th><th data-field='trend'>Trend</th><th data-field='owner'>Owner</th><th data-field='due_date'>Due</th></tr></thead><tbody data-draw='cellRisks'></tbody></table></div></section>
+<section class='pr-card pr-sec' id='sec-trend'><h2>12-month trend, all programs</h2><p class='pr-note'>Flagged milestones (at risk or late) and high-severity risks, by month. History is kept for the whole portfolio only.</p><div class='pr-chart' id='chart-trend' data-draw='trend'></div></section>
+<section class='pr-card pr-sec' id='sec-top'><h2>Top risks needing attention</h2><p class='pr-note'>Highest scores first (likelihood &times; impact). Click a row to filter to its program.</p><div class='pr-scroll'><table class='pr-table' id='table-top'><thead><tr><th data-field='risk_id'>ID</th><th data-field='program'>Program</th><th data-field='title'>Risk</th><th data-field='score'>Score</th><th data-field='severity'>Severity</th><th data-field='trend'>Trend</th><th data-field='owner'>Owner</th><th data-field='due_date'>Due</th></tr></thead><tbody data-draw='topRisks'></tbody></table></div></section>
+</div>
+<div id='schedule' role='tabpanel' data-panel='schedule' aria-labelledby='tab-schedule' hidden>
+<section class='pr-card pr-sec' id='sec-timeline'><h2>Milestone timeline</h2><p class='pr-note'>Showing <b data-draw='kpi' data-field='scope'>&mdash;</b>. For all programs, the 14 largest slips among at-risk and late milestones; for one program, all of its milestones.</p><div class='pr-chart' id='chart-timeline' data-draw='timeline'></div></section>
+</div>
+<details class='pr-defs' id='defs'><summary>How statuses, severity and indexes are set</summary>
+<p>On track: forecast within <b data-draw='limit' data-which='ontrack'>&mdash;</b> days of baseline. At risk: more than <b data-draw='limit' data-which='ontrack'>&mdash;</b> and up to <b data-draw='limit' data-which='late'>&mdash;</b> days. Late: more than <b data-draw='limit' data-which='late'>&mdash;</b> days.</p>
+<p>Risk score is likelihood times impact (each 1 to 5). High severity: score of <b data-draw='limit' data-which='high'>&mdash;</b> or more. Medium: from <b data-draw='limit' data-which='medium'>&mdash;</b> up to High. Low: below <b data-draw='limit' data-which='medium'>&mdash;</b>.</p>
+<p>Schedule index is earned value divided by planned value. Cost index is earned value divided by actual cost. Both use the latest month, and 1.00 means on plan. Behind schedule or over budget is flagged below 0.97; the scatter marks either index below 0.90.</p></details>
+<p class='pr-foot'>Data as of 30 Nov 2026. All data is synthetic, generated by the scripts in this repository (see README).</p>
+</div>
