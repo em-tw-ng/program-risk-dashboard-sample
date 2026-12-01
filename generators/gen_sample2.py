@@ -41,7 +41,7 @@ for name, bac, spi, cpi, tot in P:
                  "in_design": dsg, "not_started": ns})
 def dump(n, rows, what):
     meta = [{"label": "Origin", "value": "Synthetic sample data for illustration. Not real program data."},
-            {"label": "Made by", "value": "gen_sample2.py (random seed 11), as-of 2026-11-30"},
+            {"label": "Made by", "value": "gen_sample2.py (random seed 11), as-of 2026-12-01"},
             {"label": "Contents", "value": what}]
     json.dump({"rows": rows, "meta": meta}, open(f"{OUT}/{n}.json", "w"))
 dump("evm", evm, "Cumulative planned value (pv), earned value (ev) and actual cost (ac) in $M by program and month, Dec 2025 to Nov 2026, with budget at completion (bac). Cost index = ev/ac, schedule index = ev/pv")

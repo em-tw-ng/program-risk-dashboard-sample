@@ -2,7 +2,7 @@
 
 An interactive portfolio dashboard for a set of eight generic programs: milestone slip, cost and schedule performance (earned value), a milestone timeline, requirements coverage, and a drill-down risk matrix. It is one self-contained HTML page: open `index.html` in any browser, no server or network needed.
 
-> **All data is synthetic.** The programs, milestones, risks, costs and requirement counts are random sample data produced by the scripts in `generators/` (seeded, as-of 2026-11-30). Nothing here is real program, client or employer data.
+> **All data is synthetic.** The programs, milestones, risks, costs and requirement counts are random sample data produced by the scripts in `generators/` (seeded, as-of 2026-12-01). Nothing here is real program, client or employer data.
 
 ## What it shows
 

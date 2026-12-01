@@ -76,7 +76,7 @@ trend = [{"month": months[k], "high_risks": hs[k], "flagged_milestones": fs[k]} 
 def dump(name, rows, what):
     meta = [
         {"label": "Origin", "value": "Synthetic sample data for illustration. Not real program data."},
-        {"label": "Made by", "value": "gen_sample.py (random seed 7), as-of 2026-11-30"},
+        {"label": "Made by", "value": "gen_sample.py (random seed 7), as-of 2026-12-01"},
         {"label": "Contents", "value": what},
     ]
     with open(f"{OUT}/{name}.json", "w") as f:

@@ -8,7 +8,7 @@ window.PR = {
   ON_TRACK_DAYS: ON_TRACK_DAYS,
   HIGH_SCORE: HIGH_SCORE,
   MED_SCORE: MED_SCORE,
-  ASOF: '2026-11-30',
+  ASOF: '2026-12-01',
   parseDay: d3.utcParse('%Y-%m-%d'),
   fmtMonth: d3.utcFormat('%B %Y'),
   fmtM: d3.utcFormat('%b'),
